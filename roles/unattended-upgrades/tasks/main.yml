@@ -1,0 +1,8 @@
+---
+- name: installing unattended-upgrades & dependencies
+  ansible.builtin.import_tasks: install.yml
+  tags: [unattended-upgrades, install]
+
+- name: configuring unattended-upgrades & dependencies
+  ansible.builtin.import_tasks: configure.yml
+  tags: [unattended-upgrades, configure]

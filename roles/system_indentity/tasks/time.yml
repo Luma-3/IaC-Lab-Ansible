@@ -1,0 +1,16 @@
+---
+- name: Config time zone and NTP servers
+  community.general.timezone:
+    name: "{{ system_timezone }}"
+
+- name: Install chrony for time synchronization
+  ansible.builtin.apt:
+    name: chrony
+    state: present
+
+- name: Start and enable chrony service
+  ansible.builtin.service:
+    name: chrony
+    state: started
+    enabled: true
+

@@ -1,0 +1,9 @@
+// Logs in syslog (no mail whitout MTA first)
+Unattended-Upgrade::SyslogEnable "true";
+
+// Automatic cleaning old kernel
+Unattended-Upgrade::Remove-Unused-Kernel-Packages "true";
+Unattended-Upgrade::Remove-Unused-Dependencies "true";
+
+// No reboot: Day2 ansible playbook
+Unattended-Upgrade::Automatic-Reboot "false";

@@ -1,0 +1,8 @@
+---
+- name: Configure identity and time
+  ansible.builtin.import_tasks: time.yml
+  tags: [identity, time]
+
+- name: Configure locale
+  ansible.builtin.import_tasks: locale.yml
+  tags: [identity, locale]

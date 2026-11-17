@@ -1,0 +1,15 @@
+---
+- name: Generate locale UTF-8
+  community.general.locale_gen:
+    name: "{{ system_locale }}"
+    state: present
+
+- name: Set system locale
+  ansible.builtin.copy:
+    dest: /etc/locale.conf
+    owner: root
+    group: root
+    mode: "0644"
+    content: |
+      LANG={{ system_locale }}
+      LC_ALL={{ system_locale }}

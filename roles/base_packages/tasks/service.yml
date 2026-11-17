@@ -1,0 +1,6 @@
+---
+- name: Start & enable Qemu Guest Agent service
+  ansible.builtin.systemd:
+    name: qemu-guest-agent
+    state: started
+    enabled: true

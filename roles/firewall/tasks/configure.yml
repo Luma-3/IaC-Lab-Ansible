@@ -1,0 +1,12 @@
+---
+- name: Authorize SSH port in UFW
+  ansible.builtin.ufw:
+    rule: allow
+    name: OpenSSH
+    state: enabled
+
+- name: Enable UFW and set default policies
+  ansible.builtin.ufw:
+    state: enabled
+    policy: deny
+    direction: incoming

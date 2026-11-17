@@ -1,0 +1,11 @@
+---
+- name: "Baseline: Day 1 - Basic configuration and hardening"
+  hosts: all
+  become: true
+
+  roles:
+    - system_indentity
+    - base_packages
+    - ssh_hardening
+    - firewall
+    - unattended-upgrades

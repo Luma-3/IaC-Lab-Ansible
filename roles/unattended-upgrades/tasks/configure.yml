@@ -1,0 +1,20 @@
+---
+- name: Deploy drop-in configuration files for unattended-upgrades
+  ansible.builtin.copy:
+    src: "unattended-upgrades/{{ item }}"
+    dest: "/etc/apt/apt.conf.d/{{ item }}"
+    owner: root
+    group: root
+    mode: "0600"
+  loop:
+    - 52unattended-upgrades-ansible
+    - 20auto-upgrades
+
+- name: Deploy drop-in configuration files for needrestart
+  ansible.builtin.copy:
+    src: "needrestart/50-ansible.conf"
+    dest: "/etc/needrestart/conf.d/50-ansible.conf"
+    owner: root
+    group: root
+    mode: "0600"
+

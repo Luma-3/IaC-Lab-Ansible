@@ -1,0 +1,4 @@
+---
+- name: "Apply SSH hardening configuration"
+  ansible.builtin.import_tasks: configure.yml
+  tags: ["ssh", "configure"]

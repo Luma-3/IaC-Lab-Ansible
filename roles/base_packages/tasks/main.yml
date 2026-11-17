@@ -1,0 +1,8 @@
+---
+- name: Installation of base packages
+  ansible.builtin.import_tasks: install.yml
+  tags: ["packages", "install"]
+
+- name: Start & enable Qemu Guest Agent service
+  ansible.builtin.import_tasks: service.yml
+  tags: ["packages", "service"]

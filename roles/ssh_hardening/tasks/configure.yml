@@ -1,0 +1,11 @@
+---
+- name: Deploy drop-in configuration file for SSH hardening
+  ansible.builtin.copy:
+    src: 00-ansible-hardening.conf
+    dest: /etc/ssh/ssh_config.d/00-ansible-hardening.conf
+    owner: root
+    group: root
+    mode: '0600'
+    validate: "/usr/sbin/sshd -t -f %s"
+  notify:
+    - Restart SSH

@@ -1,0 +1,10 @@
+---
+- name : Install unattended-upgrades & needrestart package
+  ansible.builtin.apt:
+    update_cache: yes
+    cache_valid_time: 3600
+    lock_timeout: 600
+    name: 
+      - unattended-upgrades
+      - needrestart
+    state: present

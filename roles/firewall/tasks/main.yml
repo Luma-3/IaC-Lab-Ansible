@@ -1,0 +1,8 @@
+---
+- name: "Install Firewall tool (UFW)"
+  import_tasks: install.yml
+  tags: ["firewall", "install"]
+
+- name: "Configure Firewall tool (UFW)"
+  import_tasks: configure.yml
+  tags: ["firewall", "configure"]
