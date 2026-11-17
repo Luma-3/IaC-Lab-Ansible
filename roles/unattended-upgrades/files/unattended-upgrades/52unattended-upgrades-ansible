@@ -1,3 +1,5 @@
+// {{ ansible_managed }}
+
 // Logs in syslog (no mail whitout MTA first)
 Unattended-Upgrade::SyslogEnable "true";
 
