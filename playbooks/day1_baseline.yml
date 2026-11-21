@@ -4,7 +4,7 @@
   become: true
 
   roles:
-    - system_indentity
+    - system_identity
     - base_packages
     - ssh_hardening
     - firewall
