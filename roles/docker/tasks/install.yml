@@ -1,0 +1,34 @@
+---
+- name: Install preriquisites for docker repo
+  ansible.builtin.apt:
+    name: 
+      - ca-certificates
+      - python3-debian
+    state: present
+    update_cache: yes
+
+- name: Add Docker GPG key
+  ansible.builtin.deb822_repository:
+    name: docker
+    types: deb
+    uris: "https://download.docker.com/linux/{{ ansible_facts['distribution'] | lower }}"
+    suites: "{{ ansible_facts['distribution_release'] }}"
+    components: [stable]
+    signed_by: "https://download.docker.com/linux/{{ ansible_facts['distribution'] | lower }}/gpg"
+    state: present
+
+- name: Install Docker and compose
+  ansible.builtin.apt:
+    name: 
+      - docker-ce
+      - docker-compose-plugin
+    state: present
+    update_cache: yes
+
+- name: Add unattended-upgrades drop-in for docker
+  ansible.builtin.copy:
+    src: 53unattended-upgrades-docker
+    dest: /etc/apt/apt.conf.d/53unattended-upgrades-docker
+    owner: root
+    group: root
+    mode: "0600"

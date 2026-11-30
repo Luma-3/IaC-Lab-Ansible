@@ -1,0 +1,40 @@
+---
+- name: Install sqlite3 package for backup script
+  ansible.builtin.package:
+    name: sqlite3
+    state: present
+
+- name: Create Vaultwarden Backup Directory
+  ansible.builtin.file:
+    path: "{{ vaultwarden_backup_dir }}"
+    state: directory
+    owner: "{{ vaultwarden_user }}"
+    group: "{{ vaultwarden_group }}"
+    mode: "0750"
+
+- name: Deploy Vaultwarden Backup Script
+  ansible.builtin.copy:
+    src: backup.sh
+    dest: /usr/local/bin/vaultwarden-backup.sh
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Deploy Vaultwarden Backup Systemd Service
+  ansible.builtin.template:
+    src: "{{ item }}.j2"
+    dest: "/etc/systemd/system/{{ item }}"
+    owner: root
+    group: root
+    mode: "0644"
+  loop:
+    - vaultwarden-backup.service
+    - vaultwarden-backup.timer
+  register: _vw_backup_service
+
+- name: Enable and Start Vaultwarden Backup Timer
+  ansible.builtin.systemd:
+    name: vaultwarden-backup.timer
+    enabled: true
+    state: started
+    daemon_reload: "{{ _vw_backup_service.changed }}"

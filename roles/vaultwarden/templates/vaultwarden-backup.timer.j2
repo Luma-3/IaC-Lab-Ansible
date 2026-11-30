@@ -1,0 +1,10 @@
+[Unit]
+Description=Timer for Vaultwarden Backup
+
+[Timer]
+OnCalendar={{ vaultwarden_backup_schedule }}
+RandomizedDelaySec=5m
+Persistent=true
+
+[Install]
+WantedBy=timer.target

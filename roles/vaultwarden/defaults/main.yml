@@ -1,0 +1,13 @@
+---
+vaultwarden_group: vaultwarden
+vaultwarden_user: vaultwarden
+vaultwarden_uid: 1001
+vaultwarden_gid: 1001
+
+vaultwarden_internal_port: 8080
+vaultwarden_data_dir: /var/lib/vaultwarden
+vaultwarden_base_dir: /opt/vaultwarden
+
+vaultwarden_backup_schedule: "*-*-* 03:00:00"
+vaultwarden_backup_retention_days: 2
+vaultwarden_backup_dir: /var/backups/vaultwarden

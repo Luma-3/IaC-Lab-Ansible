@@ -1,0 +1,16 @@
+---
+- name: Create Group
+  ansible.builtin.group:
+    name: "{{ vaultwarden_group }}"
+    gid: "{{ vaultwarden_gid }}"
+    system: true
+    state: present
+
+- name: Create User
+  ansible.builtin.user:
+    name: "{{ vaultwarden_user }}"
+    uid: "{{ vaultwarden_uid }}"
+    group: "{{ vaultwarden_group }}"
+    shell: /usr/sbin/nologin
+    system: true
+    state: present

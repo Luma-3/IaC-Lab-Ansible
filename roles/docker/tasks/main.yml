@@ -1,0 +1,8 @@
+---
+- name : "Install Docker"
+  import_tasks: install.yml
+  tags: ["docker", "install"]
+
+- name : "Configure Docker"
+  import_tasks: configure.yml
+  tags: ["docker", "configure"]

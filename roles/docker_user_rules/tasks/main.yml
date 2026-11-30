@@ -1,0 +1,19 @@
+---
+- name: Import docker-user-rules systemd service file
+  ansible.builtin.template:
+    src: docker-user-rules.service.j2
+    dest: /etc/systemd/system/docker-user-rules.service
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Import docker-user-rules script file
+  ansible.builtin.copy:
+    src: docker-user-rules.sh
+    dest: /usr/local/bin/docker-user-rules.sh
+    owner: root
+    group: root
+    mode: "0755"
+  notify:
+    - Restart docker-user-rules service
+

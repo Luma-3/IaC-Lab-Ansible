@@ -1,8 +1,0 @@
----
-name: "Vaultwarden: Day 1 - Basic configuration and specialized hardening"
-hosts: 
-  - vaultwarden
-become: true
-
-roles:
-

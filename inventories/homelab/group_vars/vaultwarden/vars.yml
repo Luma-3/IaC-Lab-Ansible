@@ -1,0 +1,9 @@
+---
+vaultwarden_image_tag: 1.37.4
+
+vaultwarden_bind_ip: 10.40.0.30
+vaultwarden_port: 8080
+
+docker_user_rules_items:
+  - bind_ip: "{{ vaultwarden_bind_ip }}"
+    target_port: "{{ vaultwarden_port }}"

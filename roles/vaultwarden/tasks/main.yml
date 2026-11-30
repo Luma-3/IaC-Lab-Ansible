@@ -1,0 +1,20 @@
+---
+- name: Create Group and User for Vaultwarden
+  import_tasks: user.yml
+  tags: [vaultwarden, user]
+
+- name: Create Vaultwarden Base Directory
+  import_tasks: dir.yml
+  tags: [vaultwarden, dir]
+
+- name: Import Vaultwarden Docker Compose File
+  import_tasks: compose.yml
+  tags: [vaultwarden, compose]
+
+- name: Run Vaultwarden Docker Container
+  import_tasks: run.yml
+  tags: [vaultwarden, run]
+
+- name: Import Vaultwarden Backup Script and Systemd Service
+  import_tasks: backup.yml
+  tags: [vaultwarden, backup]

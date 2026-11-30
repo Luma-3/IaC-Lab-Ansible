@@ -1,0 +1,5 @@
+---
+- name: Restart docker-user-rules service
+  ansible.builtin.systemd:
+    name: docker-user-rules.service
+    state: restarted

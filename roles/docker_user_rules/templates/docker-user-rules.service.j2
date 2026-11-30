@@ -1,0 +1,11 @@
+[Unit]
+Description=Apply iptables rules in DOCKER-USER
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/docker-user-rules.sh {{ gateway_ip }} {{ docker_user_rules_items[0].bind_ip }} {{ docker_user_rules_items[0].target_port }}
+
+[Install]
+WantBy=multi-user.target

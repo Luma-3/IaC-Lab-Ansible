@@ -1,0 +1,16 @@
+---
+- name: Create Base Directory for Vaultwarden
+  ansible.builtin.file:
+    path: "{{ vaultwarden_base_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0700"
+
+- name: Create Vaultwarden Data Directory
+  ansible.builtin.file:
+    path: "{{ vaultwarden_data_dir }}"
+    state: directory
+    owner: "{{ vaultwarden_user }}"
+    group: "{{ vaultwarden_group }}"
+    mode: "0750"

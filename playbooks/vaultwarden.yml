@@ -1,0 +1,14 @@
+---
+- name: "Vaultwarden: Basic configuration and specialized hardening"
+  hosts: 
+    - vaultwarden
+  become: true
+
+  roles:
+    - role: docker
+      tags: [docker]
+    - role: docker_user_rules
+      tags: [docker_user_rules]
+    - role: vaultwarden
+      tags: [vaultwarden]
+
