@@ -1,7 +1,30 @@
 ---
+- name: Create backup group
+  ansible.builtin.group:
+    name: "{{ backup_group }}"
+    state: present
+
+- name: Create Vaultwarden Backup User
+  ansible.builtin.user:
+    name: "{{ backup_user }}"
+    group: "{{ backup_group }}"
+    shell: /bin/bash
+    system: true
+    create_home: false
+
+- name: add SSH public key for backup user
+  ansible.builtin.authorized_key:
+    user: "{{ backup_user }}"
+    key: "{{ backup_ssh_public_key }}"
+    key_options: 'command="/usr/bin/rrsync -ro {{ vaultwarden_backup_dir }}",restrict'
+    exclusive: true
+    state: present
+
 - name: Install sqlite3 package for backup script
   ansible.builtin.package:
-    name: sqlite3
+    name: 
+    - sqlite3
+    - rsync
     state: present
 
 - name: Create Vaultwarden Backup Directory
@@ -9,8 +32,8 @@
     path: "{{ vaultwarden_backup_dir }}"
     state: directory
     owner: "{{ vaultwarden_user }}"
-    group: "{{ vaultwarden_group }}"
-    mode: "0750"
+    group: "{{ backup_group }}"
+    mode: "2750"
 
 - name: Deploy Vaultwarden Backup Script
   ansible.builtin.copy:

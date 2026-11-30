@@ -7,3 +7,6 @@ vaultwarden_port: 8080
 docker_user_rules_items:
   - bind_ip: "{{ vaultwarden_bind_ip }}"
     target_port: "{{ vaultwarden_port }}"
+
+backup_ssh_public_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIA4fpBK3oNuAOTJlM53uFknSAhCCvVQl4Y48D+3Y2g6K backup@backup_pull | services 2026-11"
+
