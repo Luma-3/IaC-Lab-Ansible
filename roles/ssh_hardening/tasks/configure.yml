@@ -1,8 +1,8 @@
 ---
 - name: Deploy drop-in configuration file for SSH hardening
-  ansible.builtin.copy:
-    src: 00-ansible-hardening.conf
-    dest: /etc/ssh/ssh_config.d/00-ansible-hardening.conf
+  ansible.builtin.template:
+    src: 00-ansible-hardening.conf.j2
+    dest: /etc/ssh/sshd_config.d/00-ansible-hardening.conf
     owner: root
     group: root
     mode: '0600'

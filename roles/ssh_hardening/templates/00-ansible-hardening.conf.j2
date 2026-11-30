@@ -9,7 +9,7 @@ MaxAuthTries 3
 LoginGraceTime 30
 
 # Qui peut se connecter
-AllowUsers ansible luma
+AllowUsers {{ ansible_ssh_users }}
 
 # Forwarding / environnement
 DisableForwarding yes
