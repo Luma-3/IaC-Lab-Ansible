@@ -1,0 +1,9 @@
+[Unit]
+Description=Pull backup for %i
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User={{ backup_pull_user }}
+ExecStart=/usr/local/bin/pull-backup.sh %i

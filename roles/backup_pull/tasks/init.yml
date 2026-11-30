@@ -1,0 +1,50 @@
+---
+- name: Install rsync & restic
+  ansible.builtin.apt:
+    name:
+      - rsync
+      - restic
+    state: present
+
+- name: Create Group
+  ansible.builtin.group:
+    name: "{{ backup_group }}"
+    gid: "{{ backup_gid }}"
+    system: true
+    state: present
+
+- name: Create User
+  ansible.builtin.user:
+    name: "{{ backup_user }}"
+    uid: "{{ backup_uid }}"
+    group: "{{ backup_group }}"
+    shell: /usr/sbin/nologin
+    system: true
+    state: present
+
+- name: Deploy service & timer for backup pull
+  ansible.builtin.template:
+    src: "{{ item }}.j2"
+    dest: /etc/systemd/system/{{ item }}
+    owner: root
+    group: root
+    mode: "0644"
+  loop:
+    - backup-pull.service
+    - backup-pull.timer
+
+- name: create .d directory for backup pull service
+  ansible.builtin.file:
+    path : /etc/systemd/system/backup-pull.service.d
+    state: directory
+    owner: root
+    group: root
+    mode: "0750"
+  register: _backup_pull_service_d
+
+- name: Enable and Start Backup Pull Timer
+  ansible.builtin.systemd:
+    name: backup-pull.timer
+    enabled: true
+    state: started
+    daemon_reload: "{{ _backup_pull_service_d.changed }}"

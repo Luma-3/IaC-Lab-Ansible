@@ -1,0 +1,23 @@
+---
+- name: Init Backup Pull system
+  ansible.builtin.import_tasks: init.yml
+  tags: [backup, init]
+
+- name: Assert for ssh private key
+  ansible.builtin.assert:
+    that:
+      - ssh_private_key is defined
+      - ssh_private_key | length > 0
+    fail_msg: "ssh_private_key variable is not defined or empty. Please provide a valid SSH private key."
+  tags: [backup, assert]
+
+- name: Deploy SSH private key for backup pull
+  ansible.builtin.copy:
+    content: "{{ backup_pull_ssh_private_key }}"
+    dest: "{{ backup_pull_ssh_key_path }}"
+    owner: "{{ backup_pull_user }}"
+    group: "{{ backup_pull_user }}"
+    mode: "0600"
+  tags: [backup, deploy]
+
+-

@@ -1,0 +1,10 @@
+SRC_HOST="{{ item.host }}"
+SRC_USER="{{ item.ssh_user }}"
+LOCAL_DIR="{{ item.local_dir }}"
+SSH_KEY="{{ backup_pull_ssh_key_path }}"
+
+RESTIC_REPOSITORY="{{ item.restic_repo }}"
+RESTIC_PASSWORD="{{ item.restic_password }}"
+KEEP_DAILY="{{ item.keep_daily }}"
+KEEP_WEEKLY="{{ item.keep_weekly }}"
+KEEP_MONTHLY="{{ item.keep_monthly }}"

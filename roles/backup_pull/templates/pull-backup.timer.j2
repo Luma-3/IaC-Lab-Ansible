@@ -1,0 +1,10 @@
+[Unit]
+Description=Timer pull backup for %i
+
+[Timer]
+OnCalendar=*-*-* 03:30:00
+RandomizedDelaySec=5m
+Persistent=true
+
+[Install]
+WantedBy=timers.target
