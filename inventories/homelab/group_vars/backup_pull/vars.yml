@@ -1,0 +1,11 @@
+backup_pull_sources:
+  - name: vaultwarden
+    host: 10.40.0.30
+    ssh_user: backup
+    remote_dir: /var/backups/vaultwarden
+    restic_repo: /mnt/backup/vaultwarden
+    restic_password: "{{ vault_vaultwarden_restic_password }}"
+    keep_daily: 14
+    keep_weekly: 8
+    keep_monthly: 6
+
