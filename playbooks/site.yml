@@ -4,3 +4,6 @@
 
 - name: Deploy Vaultwarden
   ansible.builtin.import_playbook: vaultwarden.yml
+
+- name: Deploy Backup Pull
+  ansible.builtin.import_playbook: backup_pull.yml

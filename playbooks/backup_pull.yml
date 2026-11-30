@@ -1,0 +1,9 @@
+---
+- name: "Backup Pull: Basic configuration and specialized hardening"
+  hosts: 
+    - backup_pull
+  become: true
+
+  roles:
+    - role: backup_pull
+      tags: [backup_pull]
