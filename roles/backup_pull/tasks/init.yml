@@ -8,19 +8,34 @@
 
 - name: Create Group
   ansible.builtin.group:
-    name: "{{ backup_group }}"
-    gid: "{{ backup_gid }}"
+    name: "{{ backup_pull_group }}"
     system: true
     state: present
 
 - name: Create User
   ansible.builtin.user:
-    name: "{{ backup_user }}"
-    uid: "{{ backup_uid }}"
-    group: "{{ backup_group }}"
+    name: "{{ backup_pull_user }}"
+    group: "{{ backup_pull_group }}"
     shell: /usr/sbin/nologin
     system: true
+    create_home: true
     state: present
+
+- name: Create Backup Pull Directory
+  ansible.builtin.file:
+    path: "{{ backup_pull_save_path }}"
+    state: directory
+    owner: "{{ backup_pull_user }}"
+    group: "{{ backup_pull_group }}"
+    mode: "0750"
+
+- name: Deploy shell script for backup pull
+  ansible.builtin.copy:
+    src: "backup-pull.sh"
+    dest: "/usr/local/bin/backup-pull.sh"
+    owner: root
+    group: root
+    mode: "0755"
 
 - name: Deploy service & timer for backup pull
   ansible.builtin.template:
@@ -30,21 +45,19 @@
     group: root
     mode: "0644"
   loop:
-    - backup-pull.service
-    - backup-pull.timer
+    - backup-pull@.service
+    - backup-pull@.timer
+  register: _backup_pull_service_d
 
 - name: create .d directory for backup pull service
   ansible.builtin.file:
-    path : /etc/systemd/system/backup-pull.service.d
+    path : /etc/backup-pull.d/
     state: directory
     owner: root
-    group: root
+    group: "{{ backup_pull_group }}"
     mode: "0750"
-  register: _backup_pull_service_d
 
 - name: Enable and Start Backup Pull Timer
   ansible.builtin.systemd:
-    name: backup-pull.timer
-    enabled: true
-    state: started
-    daemon_reload: "{{ _backup_pull_service_d.changed }}"
+    daemon_reload: true
+  when:  _backup_pull_service_d.changed

@@ -1,11 +1,9 @@
 backup_pull_user: backup
-backup_pull_uid: 1001
 backup_pull_group: backup
-backup_pull_gid: 1001
-backup_pull_ssh_key_path: /home/backup/.ssh/id_ed25519_backup_pull
-backup_pull_ssh_private_key: {{ vault_backup_pull_ssh_private_key }}
+backup_pull_ssh_key_path: /var/backups/.ssh/id_ed25519_backup_pull
+backup_pull_ssh_private_key: "{{ vault_backup_pull_ssh_private_key }}"
 
-backup_pull_save_path: /mnt/backup_pull
+backup_pull_save_path: /mnt/backup
 
 backup_pull_sources: []
 
@@ -15,8 +13,9 @@ backup_pull_sources: []
 #  - name: vaultwarden #No spaces, no special characters
 #    host: 10.40.0.30
 #    ssh_user: backup
-#    remote_dir: /var/backup/vaultwarden
-#    local_dir: /mnt/backup_pull/vaultwarden
+#    remote_dir: /var/backups/vaultwarden
+#    restic_repo: /mnt/backup/vaultwarden
 #    restic_password: "{{ vault_vaultwarden_restic_password }}"
 #    keep_daily: 7
 #    keep_weekly: 4
+#    keep_monthly: 6

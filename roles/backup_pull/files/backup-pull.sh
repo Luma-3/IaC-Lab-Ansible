@@ -2,7 +2,7 @@
 set -euo pipefail
 
 INSTANCE="${1:?Instance name is required as the first argument}"
-CONF_FILE="/etc/backup_pull.d/${INSTANCE}.conf"
+CONF_FILE="/etc/backup-pull.d/${INSTANCE}.conf"
 DATE=$(date +%Y-%m-%d)
 
 if [[ ! -f "${CONF_FILE}" ]]; then
@@ -27,9 +27,13 @@ restic snapshots >/dev/null 2>&1 || {
 	echo "Restic repository not initialized. Initializing..."
 	restic init
 }
-restic backup "${TEMP_DIR}" --tag "${INSTANCE}" --tag "backup_pull" --tag "${DATE}"
-restic forget --prune \
-	--keep-daily "${KEEP_DAILY:-14}" \
-	--keep-weekly "${KEEP_WEEKLY:-8}" \
-	--keep-monthly "${KEEP_MONTHLY:-6}"
---tag "${INSTANCE}"
+
+(
+	cd "${TEMP_DIR}"
+	restic backup . --tag "${INSTANCE}" --tag "backup_pull" --tag "${DATE}"
+	restic forget --prune \
+		--keep-daily "${KEEP_DAILY:-14}" \
+		--keep-weekly "${KEEP_WEEKLY:-8}" \
+		--keep-monthly "${KEEP_MONTHLY:-6}" \
+		--tag "${INSTANCE}"
+)

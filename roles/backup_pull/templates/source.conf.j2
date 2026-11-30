@@ -1,6 +1,5 @@
-SRC_HOST="{{ item.host }}"
-SRC_USER="{{ item.ssh_user }}"
-LOCAL_DIR="{{ item.local_dir }}"
+REMOTE_HOST="{{ item.host }}"
+REMOTE_USER="{{ item.ssh_user }}"
 SSH_KEY="{{ backup_pull_ssh_key_path }}"
 
 RESTIC_REPOSITORY="{{ item.restic_repo }}"

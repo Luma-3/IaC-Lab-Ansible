@@ -1,0 +1,9 @@
+---
+- name: Deploy config for {{ item.name }}
+  ansible.builtin.template:
+    src: "source.conf.j2"
+    dest: "/etc/backup-pull.d/{{ item.name }}.conf"
+    owner: root
+    group: "{{ backup_pull_group }}"
+    mode: "0640"
+
