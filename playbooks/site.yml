@@ -1,0 +1,6 @@
+---
+- name: Apply Baseline on all VMs
+  ansible.builtin.import_playbook: baseline.yml
+
+- name: Deploy Vaultwarden
+  ansible.builtin.import_playbook: vaultwarden.yml
