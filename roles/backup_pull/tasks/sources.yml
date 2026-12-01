@@ -7,3 +7,9 @@
     group: "{{ backup_pull_group }}"
     mode: "0640"
 
+- name: Enable and Start Backup Pull Timer
+  ansible.builtin.systemd:
+    name: "backup-pull@{{ item.name }}.timer"
+    enabled: true
+    state: started
+
