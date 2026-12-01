@@ -7,5 +7,5 @@ Type=oneshot
 User={{ vaultwarden_user }}
 Group={{ vaultwarden_group }}
 NoNewPrivileges=true
-PrviateTmp=true
+PrivateTmp=true
 ExecStart=/usr/local/bin/vaultwarden-backup.sh {{ vaultwarden_data_dir }} {{ vaultwarden_backup_dir }} {{ vaultwarden_backup_retention_days }}
