@@ -1,0 +1,27 @@
+---
+- name: restore data of Vaultwarden services since backup LXC container
+  hosts: vaultwarden
+  become: true
+  gather_facts: false
+
+  vars_prompt:
+    - name: snapshot_id
+      prompt: "Enter the snapshot id to restore (or leave blank to restore the latest snapshot)"
+      default: "latest"
+      private: false
+
+    - name: restore_confirmation
+      prompt: "Are you sure you want to restore the Vaultwarden data ? This will overwrite existing data. (yes/no)"
+      private: false
+
+  pre_tasks:
+    - name: Check if the user confirmed the restore operation
+      fail:
+        msg: "Restore operation aborted by the user."
+      when: restore_confirmation != 'yes'
+
+  tasks:
+    - name: Restore Vaultwarden data from snapshot
+      ansible.builtin.include_role:
+        name: vaultwarden
+        tasks_from: restore.yml

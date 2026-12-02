@@ -1,0 +1,97 @@
+---
+- name: Restore VW data from LXC backup container
+  block:
+    - name: Prepare temporary directory in the backup LXC container for restoration
+      ansible.builtin.tempfile:
+        state: directory
+        prefix: vw_restore_
+      delegate_to: "{{ backup_host }}"
+      become_user: "{{ backup_user }}"
+      register: _lxc_temp
+
+    - name: Prepare temporary directory on the local host for restoration
+      ansible.builtin.tempfile:
+        state: directory
+        prefix: vw_restore_
+      delegate_to: localhost
+      become: false
+      register: _local_temp
+
+    # 2. Extract the snapshot & verify the integrity of the backup
+
+    - name: Extract Snapshot
+      ansible.builtin.shell: |
+        set -euo pipefail
+        set -a && source "{{ backup_conf_file }}" && set +a
+
+        restic restore "{{ snapshot_id }}" --target "{{ _lxc_temp.path }}/restic" --quiet > /dev/null 2>&1
+        ARCHIVE="$(find "{{ _lxc_temp.path }}/restic" -type f -name "*.tar" | head -n 1)"
+        test -f "$ARCHIVE" || { echo "No archive found in the restored snapshot"; exit 1; }
+
+        mkdir -p "{{ _lxc_temp.path }}/verify"
+        tar -xf "$ARCHIVE" -C "{{ _lxc_temp.path }}/verify"
+        sqlite3 "{{ _lxc_temp.path }}/verify/db.sqlite3" "PRAGMA integrity_check;" | grep -qx "ok"
+
+        printf "%s" "$ARCHIVE"
+      args:
+        executable: /bin/bash
+      delegate_to: "{{ backup_host }}"
+      become_user: "{{ backup_user }}"
+      register: _archive_path
+      changed_when: false
+
+    - name: Copy the archive to the local host
+      ansible.builtin.fetch:
+        src: "{{ _archive_path.stdout }}"
+        dest: "{{ _local_temp.path }}/vw_backup.tar"
+        flat: true
+      delegate_to: "{{ backup_host }}"
+
+    - name: Stop Vaultwarden service
+      community.docker.docker_compose_v2:
+        project_src: "{{ vaultwarden_base_dir }}"
+        state: stopped
+
+    - name: Remove existing Vaultwarden data directory
+      ansible.builtin.file:
+        path: "{{ vaultwarden_data_dir }}"
+        state: absent
+
+    - name: Create a new Vaultwarden data directory
+      ansible.builtin.file:
+        path: "{{ vaultwarden_data_dir }}"
+        state: directory
+        owner: "{{ vaultwarden_user }}"
+        group: "{{ vaultwarden_group }}"
+        mode: "0750"
+
+    - name: Extract the backup archive to the Vaultwarden data directory
+      ansible.builtin.unarchive:
+        src: "{{ _local_temp.path }}/vw_backup.tar"
+        dest: "{{ vaultwarden_data_dir }}"
+        remote_src: false
+        owner: "{{ vaultwarden_user }}"
+        group: "{{ vaultwarden_group }}"
+        mode: "0750"
+
+    - name: Start Vaultwarden service
+      community.docker.docker_compose_v2:
+        project_src: "{{ vaultwarden_base_dir }}"
+        state: present
+
+  always:
+    - name: Clean up temporary directories on the backup LXC container
+      ansible.builtin.file:
+        path: "{{ _lxc_temp.path }}"
+        state: absent
+      delegate_to: "{{ backup_host }}"
+      when: _lxc_temp is defined and _lxc_temp.path is defined
+
+    - name: Clean up temporary directories on the local host
+      ansible.builtin.file:
+        path: "{{ _local_temp.path }}"
+        state: absent
+      delegate_to: localhost
+      become: false
+      when: _local_temp is defined and _local_temp.path is defined
+

@@ -10,3 +10,5 @@ docker_user_rules_items:
 
 backup_ssh_public_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIA4fpBK3oNuAOTJlM53uFknSAhCCvVQl4Y48D+3Y2g6K backup@backup_pull | services 2026-11"
 
+backup_host: lxc-backup-01
+backup_conf_file: /etc/backup-pull.d/vaultwarden.conf
