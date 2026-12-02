@@ -4,8 +4,8 @@
   become: true
 
   roles:
-    - system_identity
     - base_packages
+    - system_identity
     - ssh_hardening
     - firewall
     - unattended-upgrades
